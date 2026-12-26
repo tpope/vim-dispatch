@@ -666,6 +666,11 @@ function! s:compiler_split(args) abort
       endif
     endfor
   endfor
+  let pytest = matchstr(rest, '^ -m pytest\ze\%( \|$\)')
+  if !empty(pytest) && fnamemodify(program, ':t') =~# '^python\%(\d\+\%([.]\d\+\)\=\)\=\%([.]exe\)\=$' &&
+        \ !empty(findfile('compiler/pytest.vim', rtp))
+    return ['pytest', prefix, program . pytest, rest[len(pytest) : -1]]
+  endif
   return ['', prefix, program, rest]
 endfunction
 
